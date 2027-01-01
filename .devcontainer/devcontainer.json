@@ -1,8 +1,8 @@
 {
   "name": "Virtual World",
   "image": "php:8.2-cli-alpine",
-  "postCreateCommand": "apk add --no-cache bash git curl",
-  "postStartCommand": "cd /workspaces/vworld && chmod +x start-world.sh && setsid nohup bash start-world.sh > /tmp/start-world.log 2>&1 &",
+  "postCreateCommand": "apk add --no-cache bash git curl gcompat",
+  "postStartCommand": "nohup bash /workspaces/vworld/start-world.sh > /tmp/start-world.log 2>&1 &",
   "forwardPorts": [ 80 ],
   "portsAttributes": {
     "80": {
