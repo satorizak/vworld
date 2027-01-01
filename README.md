@@ -11,7 +11,7 @@ This link always works and automatically redirects to the current server.
 ## Starting the World (for admin)
 
 1. Open the Codespace on the `vworld` repo
-2. Run `./start-world.sh` --new-- it seems that it starts automatically now
+2. Run `./start-world.sh` --new-- it seems that it starts automatically now, so don't need to run `./start-world.sh`
 3. Done! The world URL is published automatically to GitHub Pages.
 
 ## If the Codespace is deleted
