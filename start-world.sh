@@ -1,28 +1,26 @@
 #!/bin/bash
-git config --global --add safe.directory /workspaces/vworld && git config core.fileMode false && git config user.name "satorizak" && git config user.email "45840043+satorizak@users.noreply.github.com" && git config --global credential.helper '!f() { echo "username=satorizak"; echo "password=${GITHUB_TOKEN}"; }; f'
-# Install Apache and PHP if needed
-if ! command -v apache2 > /dev/null; then
-  echo "Installing Apache and PHP..."
-  sudo apt-get update -q
-  sudo apt-get install -y -q apache2 php libapache2-mod-php
-fi
-# Link folders
-sudo ln -sfn /workspaces/vworld/1uworld /var/www/html/1uworld
-sudo ln -sfn /workspaces/vworld/1worldthings /var/www/html/1worldthings
+git config --global --add safe.directory /workspaces/vworld
+git config core.fileMode false
+git config user.name "satorizak"
+git config user.email "45840043+satorizak@users.noreply.github.com"
+git config --global credential.helper '!f() { echo "username=satorizak"; echo "password=${GITHUB_TOKEN}"; }; f'
+
 # Set permissions
 mkdir -p /workspaces/vworld/1uworld/data /workspaces/vworld/1uworld/billboards
-sudo chmod -R 777 /workspaces/vworld/1uworld/data
-sudo chmod -R 777 /workspaces/vworld/1uworld/billboards
-# Start Apache
-sudo service apache2 start
+chmod -R 777 /workspaces/vworld/1uworld/data /workspaces/vworld/1uworld/billboards
+
+# Start PHP built-in web server on port 80
+php -S 0.0.0.0:80 -t /workspaces/vworld > /tmp/php-server.log 2>&1 &
+
 # Download cloudflared if missing
 if [ ! -f "./cloudflared" ]; then
   echo "Downloading cloudflared..."
   curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 -o cloudflared
   chmod +x cloudflared
 fi
+
 # Start keep-alive in background
-nohup bash keep-alive.sh &
+nohup bash keep-alive.sh > /tmp/keep-alive.log 2>&1 &
 echo "Starting Cloudflare tunnel..."
 
 while true; do
