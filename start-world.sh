@@ -1,4 +1,5 @@
 #!/bin/bash
+git config --global --add safe.directory /workspaces/vworld && git config core.fileMode false && git config user.name "satorizak" && git config user.email "45840043+satorizak@users.noreply.github.com" && git config --global credential.helper '!f() { echo "username=satorizak"; echo "password=${GITHUB_TOKEN}"; }; f'
 # Install Apache and PHP if needed
 if ! command -v apache2 > /dev/null; then
   echo "Installing Apache and PHP..."
